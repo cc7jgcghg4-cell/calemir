@@ -73,7 +73,7 @@ def render_sidebar(db: FoodDatabase, log: MealLog, profiles: ProfileStore) -> Us
         height = st.number_input("Boy (cm)", min_value=100.0, max_value=250.0, value=float(p.height_cm), step=1.0, format="%.0f")
         activity = st.selectbox("Aktivite seviyesi", list(ACTIVITY_LEVELS), index=list(ACTIVITY_LEVELS).index(p.activity))
         goal = st.selectbox("Hedef", list(GOALS), index=list(GOALS).index(p.goal))
-        if st.form_submit_button("Profili kaydet", type="primary", use_container_width=True):
+        if st.form_submit_button("Profili kaydet", type="primary", width="stretch"):
             try:
                 profiles.save(UserProfile(sex, int(age), weight, height, activity, goal))
             except ValueError as err:
@@ -97,7 +97,7 @@ def render_sidebar(db: FoodDatabase, log: MealLog, profiles: ProfileStore) -> Us
 
     sb.divider()
     sb.subheader("🧪 Örnek veri")
-    if sb.button("Örnek haftayı yükle", use_container_width=True,
+    if sb.button("Örnek haftayı yükle", width="stretch",
                  help="Son 7 güne örnek öğünler ekler (profil yoksa örnek profil de kaydeder)."):
         log.add_many(build_demo_entries(db, date.today()))
         if profile is None:
@@ -106,7 +106,7 @@ def render_sidebar(db: FoodDatabase, log: MealLog, profiles: ProfileStore) -> Us
         st.rerun()
 
     confirm = sb.checkbox("Tüm kayıtları silmeyi onaylıyorum")
-    if sb.button("Tüm kayıtları sil", disabled=not confirm, use_container_width=True):
+    if sb.button("Tüm kayıtları sil", disabled=not confirm, width="stretch"):
         log.clear()
         flash("Tüm öğün kayıtları silindi.")
         st.rerun()
@@ -129,7 +129,7 @@ def render_day(db: FoodDatabase, log: MealLog, profile: UserProfile | None, day:
     with right:
         st.subheader("Makro dağılımı")
         if entries:
-            st.altair_chart(macro_donut(totals, calc.macro_calorie_shares(totals)), use_container_width=True)
+            st.altair_chart(macro_donut(totals, calc.macro_calorie_shares(totals)), width="stretch")
             c1, c2, c3 = st.columns(3)
             c1.metric("Protein", f"{totals.protein:.0f} g")
             c2.metric("Karbonhidrat", f"{totals.carbs:.0f} g")
@@ -233,7 +233,7 @@ def render_history(log: MealLog, profile: UserProfile | None, end_day: date) -> 
                   delta=f"{average - target:+,.0f} kcal hedefe göre" if target else None,
                   delta_color="off")
         st.altair_chart(calorie_history({d: n.calories for d, n in by_day.items()}, target),
-                        use_container_width=True)
+                        width="stretch")
 
         table = pd.DataFrame([
             {"Tarih": d.strftime("%d.%m.%Y"), "Kalori (kcal)": round(n.calories),
@@ -241,7 +241,7 @@ def render_history(log: MealLog, profile: UserProfile | None, end_day: date) -> 
             for d, n in by_day.items()
         ])
         with st.expander("Tablo görünümü"):
-            st.dataframe(table, hide_index=True, use_container_width=True)
+            st.dataframe(table, hide_index=True, width="stretch")
 
     st.download_button("📥 Tüm kayıtları indir (CSV)", data=log.path.read_bytes(),
                        file_name="meal_log.csv", mime="text/csv")
@@ -256,7 +256,7 @@ def render_food_table(db: FoodDatabase) -> None:
          "Protein (g)": f.per_100g.protein, "Karbonhidrat (g)": f.per_100g.carbs, "Yağ (g)": f.per_100g.fat}
         for f in db.all()
     ])
-    st.dataframe(df, hide_index=True, use_container_width=True, height=500)
+    st.dataframe(df, hide_index=True, width="stretch", height=500)
 
 
 # --- Entry point -----------------------------------------------------------------

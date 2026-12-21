@@ -37,3 +37,24 @@ def test_demo_week_and_profile(app):
     assert not at.exception
     assert (tmp_path / "profile.json").exists()
     assert any(m.label == "Günlük hedef" for m in at.metric)
+
+
+def test_deleting_food_removes_it_from_the_log(app):
+    at, tmp_path = app
+    next(b for b in at.button if b.label == "Öğüne ekle").click().run()
+    delete = next(b for b in at.button if b.label == "🗑️")
+    delete.click().run()
+    assert not at.exception
+    assert any("silindi" in s.value for s in at.success)
+    lines = (tmp_path / "meal_log.csv").read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1  # only the header is left
+
+
+def test_profile_form_saves_profile(app):
+    at, tmp_path = app
+    at.sidebar.radio[0].set_value("Kadın")
+    at.sidebar.number_input[0].set_value(30)
+    next(b for b in at.sidebar.button if b.label == "Profili kaydet").click().run()
+    assert not at.exception
+    saved = (tmp_path / "profile.json").read_text(encoding="utf-8")
+    assert '"sex": "Kadın"' in saved and '"age": 30' in saved
