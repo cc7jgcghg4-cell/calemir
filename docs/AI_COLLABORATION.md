@@ -11,7 +11,7 @@ and asked for corrections. This file records that process step by step.
 
 ## How I worked with the AI
 
-1. **Step by step, not all at once.** I asked for the project in eight steps and reviewed each one before
+1. **Step by step, not all at once.** I asked for the project in eight steps (plus a ninth: the English interface) and reviewed each one before
    allowing the next (architecture → skeleton → data layer → calculations → UI → tests → README → submission).
 2. **I made the decisions.** When there were real alternatives (UI technology, data source, README language),
    the AI listed the options with their trade-offs, and I chose.
@@ -29,6 +29,7 @@ and asked for corrections. This file records that process step by step.
 | 5. User interface | The Streamlit UI. | `app.py` (profile form, Daily / History / Food list tabs, add and delete, CSV download), `ui/charts.py` (Altair charts), `demo.py` (one-click sample week), `ProfileStore`, UI tests (30 total). | Accepted **after I reviewed screenshots and asked for fixes**: cut-off sidebar numbers became a table, English month names on the chart became Turkish, number formats were made consistent, "80.00" in inputs was fixed. Streamlit's usage statistics were turned off (offline use and privacy). Chart colours from a colour-blind-safe palette. |
 | 6–7. Tests and README | Missing tests and a README with the sections my instructor requires. **I chose English** for the README because the assignment is in English. | UI tests for delete and profile form (32 total), `python main.py` launcher, README with installation, one run command, input/output, a usage guide with example inputs and expected results, technologies, architecture. | Accepted **after verification, which found four problems:** (1) the project was tested on a clean Python 3.10 environment to back the "3.10+" claim; (2) the README's expected values were checked in the running app, and "891 kcal" was wrong (correct: 890); (3) a Streamlit parameter (`use_container_width`) that has been removed was replaced with `width="stretch"`; (4) the minimum version in `requirements.txt` (1.50) actually failed, so versions were tried one by one and 1.51 was set as the minimum. |
 | 8. Submission | Collaboration evidence, demo script, publishing. | This English log, a demo video script (`docs/DEMO_SCRIPT.md`), a ZIP archive and the GitHub repository. | Accepted. |
+| 9. English interface | After seeing the finished app, **I decided to make the whole app English** (the AI had chosen a Turkish interface without asking me; I noticed this and changed it). | Translated the interface, the 109 food names and categories, meal names, messages and charts; English number and date formats; old Turkish meal logs are converted automatically; README, screenshots, demo script and presentation updated; 1 new test (33 total). | Accepted **after verification, which found one more problem:** the search used the Turkish rule for capital I (I → ı), so with English food names a search for "ICE" would not find "Ice cream". Search now matches I, İ and ı alike, with a test for both keyboards. The README example was re-checked in the English app (BMR 1,805, target 1,982, eaten 890). |
 
 ## AI suggestions I accepted, and why (for the defense)
 
@@ -46,6 +47,7 @@ and asked for corrections. This file records that process step by step.
 - An expected value in the README was off by one (891 vs 890) → found by running the example in the app.
 - A deprecated and now removed Streamlit parameter → found in the app's log output, replaced.
 - A minimum dependency version that did not actually work → found by testing that exact version.
+- A Turkish-only search rule that broke English searches ("ICE" did not find "Ice cream") → found while updating the tests.
 
 The lesson: AI output looked correct but was not always correct. Running the app and the tests on every step
 was what made the result reliable.

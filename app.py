@@ -20,9 +20,9 @@ from calorie_counter.models import ACTIVITY_LEVELS, GOALS, MEAL_TYPES, SEXES, Me
 from calorie_counter.storage import MealLog, ProfileStore
 from ui.charts import calorie_history, macro_donut
 
-ALL_CATEGORIES = "Tümü"
-DEMO_PROFILE = UserProfile(sex="Erkek", age=25, weight_kg=80, height_cm=180,
-                           activity="Az hareketli (haftada 1-3 gün spor)", goal="Kilo vermek")
+ALL_CATEGORIES = "All"
+DEMO_PROFILE = UserProfile(sex="Male", age=25, weight_kg=80, height_cm=180,
+                           activity="Lightly active (sport 1-3 days/week)", goal="Lose weight")
 
 
 @st.cache_resource
@@ -46,16 +46,16 @@ def show_flash() -> None:
 def default_meal_for_now() -> str:
     hour = datetime.now().hour
     if hour < 11:
-        return "Kahvaltı"
+        return "Breakfast"
     if hour < 16:
-        return "Öğle"
+        return "Lunch"
     if hour < 22:
-        return "Akşam"
-    return "Ara öğün"
+        return "Dinner"
+    return "Snack"
 
 
 def kcal(value: float) -> str:
-    return f"{value:,.0f} kcal".replace(",", ".")
+    return f"{value:,.0f} kcal"
 
 
 # --- Sidebar: profile and demo data -------------------------------------------
@@ -63,55 +63,55 @@ def kcal(value: float) -> str:
 def render_sidebar(db: FoodDatabase, log: MealLog, profiles: ProfileStore) -> UserProfile | None:
     profile = profiles.load()
     sb = st.sidebar
-    sb.header("👤 Profil")
+    sb.header("👤 Profile")
 
     with sb.form("profile_form"):
         p = profile or DEMO_PROFILE
-        sex = st.radio("Cinsiyet", SEXES, index=SEXES.index(p.sex), horizontal=True)
-        age = st.number_input("Yaş", min_value=15, max_value=100, value=p.age, step=1)
-        weight = st.number_input("Kilo (kg)", min_value=30.0, max_value=300.0, value=float(p.weight_kg), step=0.5, format="%.1f")
-        height = st.number_input("Boy (cm)", min_value=100.0, max_value=250.0, value=float(p.height_cm), step=1.0, format="%.0f")
-        activity = st.selectbox("Aktivite seviyesi", list(ACTIVITY_LEVELS), index=list(ACTIVITY_LEVELS).index(p.activity))
-        goal = st.selectbox("Hedef", list(GOALS), index=list(GOALS).index(p.goal))
-        if st.form_submit_button("Profili kaydet", type="primary", width="stretch"):
+        sex = st.radio("Sex", SEXES, index=SEXES.index(p.sex), horizontal=True)
+        age = st.number_input("Age", min_value=15, max_value=100, value=p.age, step=1)
+        weight = st.number_input("Weight (kg)", min_value=30.0, max_value=300.0, value=float(p.weight_kg), step=0.5, format="%.1f")
+        height = st.number_input("Height (cm)", min_value=100.0, max_value=250.0, value=float(p.height_cm), step=1.0, format="%.0f")
+        activity = st.selectbox("Activity level", list(ACTIVITY_LEVELS), index=list(ACTIVITY_LEVELS).index(p.activity))
+        goal = st.selectbox("Goal", list(GOALS), index=list(GOALS).index(p.goal))
+        if st.form_submit_button("Save profile", type="primary", width="stretch"):
             try:
                 profiles.save(UserProfile(sex, int(age), weight, height, activity, goal))
             except ValueError as err:
                 st.error(str(err))
             else:
-                flash("Profil kaydedildi.")
+                flash("Profile saved.")
                 st.rerun()
 
     if profile:
         bmi = calc.bmi(profile)
         sb.markdown(
-            f"| Ölçüm | Değer |\n|---|---:|\n"
-            f"| Bazal metabolizma (BMR) | **{kcal(calc.bmr(profile))}** |\n"
-            f"| Günlük harcama (TDEE) | **{kcal(calc.tdee(profile))}** |\n"
-            f"| Günlük hedef | **{kcal(calc.daily_target(profile))}** |\n"
-            f"| Vücut kitle indeksi | **{bmi:.1f}** ({calc.bmi_category(bmi)}) |"
+            f"| Measure | Value |\n|---|---:|\n"
+            f"| Basal metabolic rate (BMR) | **{kcal(calc.bmr(profile))}** |\n"
+            f"| Daily expenditure (TDEE) | **{kcal(calc.tdee(profile))}** |\n"
+            f"| Daily target | **{kcal(calc.daily_target(profile))}** |\n"
+            f"| Body mass index | **{bmi:.1f}** ({calc.bmi_category(bmi)}) |"
         )
-        sb.caption("BMR: Mifflin-St Jeor · TDEE: BMR × aktivite katsayısı · Hedef: TDEE + hedef ayarı")
+        sb.caption("BMR: Mifflin-St Jeor · TDEE: BMR × activity factor · Target: TDEE + goal adjustment")
     else:
-        sb.info("Kişisel kalori hedefini görmek için profili kaydet.")
+        sb.info("Save your profile to see your personal calorie target.")
 
     sb.divider()
-    sb.subheader("🧪 Örnek veri")
-    if sb.button("Örnek haftayı yükle", width="stretch",
-                 help="Son 7 güne örnek öğünler ekler (profil yoksa örnek profil de kaydeder)."):
+    sb.subheader("🧪 Sample data")
+    if sb.button("Load sample week", width="stretch",
+                 help="Adds sample meals to the last 7 days (and a sample profile if none is saved)."):
         log.add_many(build_demo_entries(db, date.today()))
         if profile is None:
             profiles.save(DEMO_PROFILE)
-        flash("Son 7 güne örnek öğünler eklendi.")
+        flash("Sample meals added to the last 7 days.")
         st.rerun()
 
-    confirm = sb.checkbox("Tüm kayıtları silmeyi onaylıyorum")
-    if sb.button("Tüm kayıtları sil", disabled=not confirm, width="stretch"):
+    confirm = sb.checkbox("I confirm deleting all records")
+    if sb.button("Delete all records", disabled=not confirm, width="stretch"):
         log.clear()
-        flash("Tüm öğün kayıtları silindi.")
+        flash("All meal records deleted.")
         st.rerun()
 
-    sb.caption(f"Sürüm {__version__}")
+    sb.caption(f"Version {__version__}")
     return profile
 
 
@@ -127,15 +127,15 @@ def render_day(db: FoodDatabase, log: MealLog, profile: UserProfile | None, day:
     with left:
         render_add_food(db, log, day)
     with right:
-        st.subheader("Makro dağılımı")
+        st.subheader("Macro split")
         if entries:
             st.altair_chart(macro_donut(totals, calc.macro_calorie_shares(totals)), width="stretch")
             c1, c2, c3 = st.columns(3)
             c1.metric("Protein", f"{totals.protein:.0f} g")
-            c2.metric("Karbonhidrat", f"{totals.carbs:.0f} g")
-            c3.metric("Yağ", f"{totals.fat:.0f} g")
+            c2.metric("Carbs", f"{totals.carbs:.0f} g")
+            c3.metric("Fat", f"{totals.fat:.0f} g")
         else:
-            st.caption("Bu gün için henüz kayıt yok.")
+            st.caption("No entries for this day yet.")
 
     st.divider()
     render_meal_list(log, entries)
@@ -144,52 +144,52 @@ def render_day(db: FoodDatabase, log: MealLog, profile: UserProfile | None, day:
 def render_summary(profile: UserProfile | None, entries: list[MealEntry]) -> None:
     consumed = calc.total(entries).calories
     if profile is None:
-        st.metric("Alınan kalori", kcal(consumed))
+        st.metric("Calories eaten", kcal(consumed))
         return
 
     progress = calc.daily_progress(profile, entries)
     c1, c2, c3 = st.columns(3)
-    c1.metric("Günlük hedef", kcal(progress.target))
-    c2.metric("Alınan", kcal(progress.consumed))
-    c3.metric("Kalan", kcal(progress.remaining))
-    st.progress(min(progress.percent / 100, 1.0), text=f"Hedefin %{progress.percent:.0f}'i")
+    c1.metric("Daily target", kcal(progress.target))
+    c2.metric("Eaten", kcal(progress.consumed))
+    c3.metric("Remaining", kcal(progress.remaining))
+    st.progress(min(progress.percent / 100, 1.0), text=f"{progress.percent:.0f}% of target")
     if progress.remaining < 0:
-        st.warning(f"Günlük hedef {kcal(-progress.remaining)} aşıldı.", icon="⚠️")
+        st.warning(f"Daily target exceeded by {kcal(-progress.remaining)}.", icon="⚠️")
 
 
 def render_add_food(db: FoodDatabase, log: MealLog, day: date) -> None:
-    st.subheader("➕ Besin ekle")
+    st.subheader("➕ Add food")
     c1, c2 = st.columns(2)
-    category = c1.selectbox("Kategori", [ALL_CATEGORIES, *db.categories()])
-    query = c2.text_input("Ara", placeholder="örn. mercimek")
+    category = c1.selectbox("Category", [ALL_CATEGORIES, *db.categories()])
+    query = c2.text_input("Search", placeholder="e.g. lentil")
 
     matches = db.search(query, None if category == ALL_CATEGORIES else category)
     if not matches:
-        st.info("Aramaya uyan besin bulunamadı.")
+        st.info("No food matches your search.")
         return
 
     food = st.selectbox(
-        "Besin", matches,
+        "Food", matches,
         format_func=lambda f: f"{f.name}  ({f.per_100g.calories:.0f} kcal / 100 g)",
     )
     c1, c2 = st.columns(2)
-    grams = c1.number_input("Miktar (gram)", min_value=1.0, max_value=3000.0, value=100.0, step=10.0, format="%.0f")
-    meal = c2.selectbox("Öğün", MEAL_TYPES, index=MEAL_TYPES.index(default_meal_for_now()))
+    grams = c1.number_input("Amount (grams)", min_value=1.0, max_value=3000.0, value=100.0, step=10.0, format="%.0f")
+    meal = c2.selectbox("Meal", MEAL_TYPES, index=MEAL_TYPES.index(default_meal_for_now()))
 
     n = food.nutrients_for(grams)
     st.caption(f"**{grams:g} g {food.name}:** {kcal(n.calories)} · "
-               f"protein {n.protein:.1f} g · karbonhidrat {n.carbs:.1f} g · yağ {n.fat:.1f} g")
+               f"protein {n.protein:.1f} g · carbs {n.carbs:.1f} g · fat {n.fat:.1f} g")
 
-    if st.button("Öğüne ekle", type="primary"):
+    if st.button("Add to meal", type="primary"):
         log.add(MealEntry.create(day, meal, food, grams))
-        flash(f"{food.name} ({grams:g} g) → {meal} öğününe eklendi.")
+        flash(f"{food.name} ({grams:g} g) added to {meal}.")
         st.rerun()
 
 
 def render_meal_list(log: MealLog, entries: list[MealEntry]) -> None:
-    st.subheader("🍽️ Öğünler")
+    st.subheader("🍽️ Meals")
     if not entries:
-        st.caption("Henüz besin eklenmedi.")
+        st.caption("No food added yet.")
         return
 
     by_meal = calc.totals_by_meal(entries)
@@ -203,9 +203,9 @@ def render_meal_list(log: MealLog, entries: list[MealEntry]) -> None:
                 c1.write(entry.food_name)
                 c2.write(f"{entry.grams:g} g")
                 c3.write(kcal(entry.nutrients.calories))
-                if c4.button("🗑️", key=f"del_{entry.entry_id}", help="Sil"):
+                if c4.button("🗑️", key=f"del_{entry.entry_id}", help="Delete"):
                     log.delete(entry.entry_id)
-                    flash(f"{entry.food_name} silindi.")
+                    flash(f"{entry.food_name} deleted.")
                     st.rerun()
 
 
@@ -214,46 +214,46 @@ def render_meal_list(log: MealLog, entries: list[MealEntry]) -> None:
 def render_history(log: MealLog, profile: UserProfile | None, end_day: date) -> None:
     all_entries = log.load()
     if not all_entries:
-        st.info("Henüz kayıt yok. Kenar çubuğundan örnek haftayı yükleyebilirsin.")
+        st.info("No records yet. You can load a sample week from the sidebar.")
         return
 
-    days = st.radio("Dönem", [7, 14, 30], format_func=lambda d: f"Son {d} gün", horizontal=True)
+    days = st.radio("Period", [7, 14, 30], format_func=lambda d: f"Last {d} days", horizontal=True)
     start_day = end_day - timedelta(days=days - 1)
     in_range = [e for e in all_entries if start_day <= e.day <= end_day]
     by_day = calc.totals_by_day(in_range)
 
     if not by_day:
-        st.info("Bu dönemde kayıt yok.")
+        st.info("No records in this period.")
     else:
         target = calc.daily_target(profile) if profile else None
         average = sum(n.calories for n in by_day.values()) / len(by_day)
         c1, c2 = st.columns(2)
-        c1.metric("Kayıtlı gün", f"{len(by_day)} / {days}")
-        c2.metric("Günlük ortalama", kcal(average),
-                  delta=f"{average - target:+,.0f} kcal hedefe göre" if target else None,
+        c1.metric("Days logged", f"{len(by_day)} / {days}")
+        c2.metric("Daily average", kcal(average),
+                  delta=f"{average - target:+,.0f} kcal vs. target" if target else None,
                   delta_color="off")
         st.altair_chart(calorie_history({d: n.calories for d, n in by_day.items()}, target),
                         width="stretch")
 
         table = pd.DataFrame([
-            {"Tarih": d.strftime("%d.%m.%Y"), "Kalori (kcal)": round(n.calories),
-             "Protein (g)": round(n.protein, 1), "Karbonhidrat (g)": round(n.carbs, 1), "Yağ (g)": round(n.fat, 1)}
+            {"Date": d.isoformat(), "Calories (kcal)": round(n.calories),
+             "Protein (g)": round(n.protein, 1), "Carbs (g)": round(n.carbs, 1), "Fat (g)": round(n.fat, 1)}
             for d, n in by_day.items()
         ])
-        with st.expander("Tablo görünümü"):
+        with st.expander("Table view"):
             st.dataframe(table, hide_index=True, width="stretch")
 
-    st.download_button("📥 Tüm kayıtları indir (CSV)", data=log.path.read_bytes(),
+    st.download_button("📥 Download all records (CSV)", data=log.path.read_bytes(),
                        file_name="meal_log.csv", mime="text/csv")
 
 
 # --- Tab 3: food database ---------------------------------------------------------
 
 def render_food_table(db: FoodDatabase) -> None:
-    st.caption(f"{len(db)} besin · değerler 100 gram içindir · kaynak: `data/foods.csv`")
+    st.caption(f"{len(db)} foods · values per 100 grams · source: `data/foods.csv`")
     df = pd.DataFrame([
-        {"Besin": f.name, "Kategori": f.category, "Kalori (kcal)": f.per_100g.calories,
-         "Protein (g)": f.per_100g.protein, "Karbonhidrat (g)": f.per_100g.carbs, "Yağ (g)": f.per_100g.fat}
+        {"Food": f.name, "Category": f.category, "Calories (kcal)": f.per_100g.calories,
+         "Protein (g)": f.per_100g.protein, "Carbs (g)": f.per_100g.carbs, "Fat (g)": f.per_100g.fat}
         for f in db.all()
     ])
     st.dataframe(df, hide_index=True, width="stretch", height=500)
@@ -267,7 +267,7 @@ def main() -> None:
     try:
         db = load_food_database()
     except FoodDatabaseError as err:
-        st.error(f"Besin veritabanı okunamadı: {err}")
+        st.error(f"Could not read the food database: {err}")
         st.stop()
 
     log = MealLog(MEAL_LOG_CSV)
@@ -275,9 +275,9 @@ def main() -> None:
 
     st.title(f"🥗 {APP_TITLE}")
     show_flash()
-    day = st.date_input("Gün", value=date.today(), max_value=date.today(), format="DD.MM.YYYY")
+    day = st.date_input("Day", value=date.today(), max_value=date.today(), format="YYYY-MM-DD")
 
-    tab_day, tab_history, tab_foods = st.tabs(["📅 Günlük", "📈 Geçmiş", "📋 Besin listesi"])
+    tab_day, tab_history, tab_foods = st.tabs(["📅 Daily", "📈 History", "📋 Food list"])
     with tab_day:
         render_day(db, log, profile, day)
     with tab_history:

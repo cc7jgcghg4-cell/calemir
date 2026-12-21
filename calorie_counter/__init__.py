@@ -8,4 +8,4 @@ Layers (each in its own module, the UI depends on them, never the reverse):
     calculator     -> calorie/macro totals, BMR and daily target
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

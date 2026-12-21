@@ -12,6 +12,9 @@ from .models import MealEntry, Nutrients, UserProfile
 
 LOG_COLUMNS = ("entry_id", "date", "meal", "food_name", "grams", "calories", "protein", "carbs", "fat")
 
+# Meal names used by version 0.1 (Turkish UI), so older log files still load.
+LEGACY_MEAL_NAMES = {"Kahvaltı": "Breakfast", "Öğle": "Lunch", "Akşam": "Dinner", "Ara öğün": "Snack"}
+
 
 class MealLog:
     """Meal log stored in a CSV file. The file is created on first write."""
@@ -100,7 +103,7 @@ def _row_to_entry(row: dict[str, str]) -> MealEntry:
     return MealEntry(
         entry_id=row["entry_id"],
         day=date.fromisoformat(row["date"]),
-        meal=row["meal"],
+        meal=LEGACY_MEAL_NAMES.get(row["meal"], row["meal"]),
         food_name=row["food_name"],
         grams=float(row["grams"]),
         nutrients=Nutrients(

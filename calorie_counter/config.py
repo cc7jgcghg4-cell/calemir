@@ -20,4 +20,4 @@ MEAL_LOG_CSV = DATA_DIR / "meal_log.csv"
 # Output: the user's saved profile (body data and goal).
 PROFILE_JSON = DATA_DIR / "profile.json"
 
-APP_TITLE = "Kalori Sayacı"
+APP_TITLE = "Calorie Counter"

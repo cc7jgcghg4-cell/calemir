@@ -1,28 +1,26 @@
-# 🥗 Kalori Sayacı — Calorie Counter
+# 🥗 Calorie Counter
 
 A personal calorie and macronutrient tracker that runs in the browser and is written in Python with Streamlit.
 You enter your body data once. The app calculates your **personal daily calorie target** and lets you log
 what you eat, meal by meal. It then shows how much of the target is used and how your week went.
 
-> The user interface is in **Turkish** (the target users are Turkish speakers, and the food database
-> contains Turkish dishes). Turkish UI labels are given in this README with their English meaning.
-
-![Daily view](docs/screenshots/gunluk.png)
+![Daily view](docs/screenshots/daily.png)
 
 ---
 
 ## 1. Purpose and functionality
 
 **Problem.** People who want to lose, keep or gain weight usually do not know (a) how many calories they
-need per day and (b) how many calories they actually eat. General-purpose apps are often in English, need an
-account and internet access, and do not know Turkish dishes such as *lahmacun*, *mercimek çorbası* or *simit*.
+need per day and (b) how many calories they actually eat. Many tracking apps need an account and internet
+access, and their food lists rarely include Turkish dishes such as *lahmacun*, *simit* or *ezogelin soup*.
 
-**Solution.** This app works offline and stores everything in plain files on your own computer. It provides:
+**Solution.** This app works offline, stores everything in plain files on your own computer, and its food
+list covers both everyday foods and Turkish dishes. It provides:
 
 | Feature | Description |
 |---|---|
 | **Personal daily target** | Basal metabolic rate (BMR, *Mifflin-St Jeor* equation) × activity factor (TDEE), adjusted for the goal: lose −500 kcal, keep ±0, gain +300 kcal. The target never goes below a safe minimum (1200 kcal for women, 1500 kcal for men). Body-mass index (BMI) with its WHO category is also shown. |
-| **Food logging** | Search 109 foods (filter by category, Turkish-letter-aware search), enter grams, choose a meal (breakfast / lunch / dinner / snack). Calories and macros of the portion are shown before saving. |
+| **Food logging** | Search 109 foods (filter by category; search works with English and Turkish keyboards), enter grams, choose a meal (breakfast / lunch / dinner / snack). Calories and macros of the portion are shown before saving. |
 | **Daily summary** | Target, eaten and remaining calories, a progress bar, a warning when the target is exceeded, a protein/carbohydrate/fat chart, and a list of entries per meal with delete buttons. |
 | **History** | Bar chart of the last 7, 14 or 30 days against the target line, daily average, table view, and export of all records as CSV. |
 | **Demo data** | One click adds a sample week of meals, so the app can be tried right away. |
@@ -74,7 +72,7 @@ same thing.
 python -m pytest
 ```
 
-There are 32 automated tests. They cover the calculations, the data files and the user interface itself
+There are 33 automated tests. They cover the calculations, the data files and the user interface itself
 (the UI is run without a browser).
 
 ---
@@ -96,8 +94,8 @@ Format of `data/foods.csv` (UTF-8, comma-separated, header row required):
 
 ```csv
 name,category,calories,protein,carbs,fat
-Simit,Tahıllar,320,10.0,58.0,5.0
-Mercimek çorbası,Yemekler,56,3.5,8.5,1.2
+Simit (sesame bread ring),Grains,320,10.0,58.0,5.0
+Lentil soup,Dishes,56,3.5,8.5,1.2
 ```
 
 `calories` is in kcal. `protein`, `carbs` and `fat` are in grams, all per 100 g of food. **You can add your
@@ -111,68 +109,67 @@ are not part of the repository (`.gitignore`).
 
 | File | Content |
 |---|---|
-| `data/meal_log.csv` | Every logged food, one row each: `entry_id, date, meal, food_name, grams, calories, protein, carbs, fat`. It can be opened in Excel, and the **"Tüm kayıtları indir (CSV)"** (*download all records*) button in the *Geçmiş* tab downloads the same file. |
+| `data/meal_log.csv` | Every logged food, one row each: `entry_id, date, meal, food_name, grams, calories, protein, carbs, fat`. It can be opened in Excel, and the **"Download all records (CSV)"** button in the *History* tab downloads the same file. |
 | `data/profile.json` | Your saved profile. |
 
 The calories of each entry are stored at the moment of logging. Editing `foods.csv` later does not change
 your past days.
 
-To start from scratch, use **"Tüm kayıtları sil"** (*delete all records*) in the sidebar, or delete these two files.
+To start from scratch, use **"Delete all records"** in the sidebar, or delete these two files.
+
+Meal logs from the first, Turkish-language version of the app (0.1) still load: their meal names are converted automatically.
 
 ---
 
 ## 5. Usage guide (with example inputs and expected results)
 
 ### Step 1: Set up your profile
-In the sidebar (**Profil**) enter, for example:
+In the sidebar (**Profile**) enter, for example:
 
 | Field | Example input |
 |---|---|
-| Cinsiyet (*sex*) | Erkek (*male*) |
-| Yaş (*age*) | 25 |
-| Kilo (*weight*, kg) | 80 |
-| Boy (*height*, cm) | 180 |
-| Aktivite seviyesi (*activity*) | Az hareketli (*lightly active*, ×1.375) |
-| Hedef (*goal*) | Kilo vermek (*lose weight*, −500 kcal) |
+| Sex | Male |
+| Age | 25 |
+| Weight (kg) | 80 |
+| Height (cm) | 180 |
+| Activity level | Lightly active (sport 1-3 days/week) → ×1.375 |
+| Goal | Lose weight → −500 kcal |
 
-Click **"Profili kaydet"** (*save profile*). **Expected result** in the sidebar:
+Click **"Save profile"**. **Expected result** in the sidebar:
 
 | Value | Result | How it is calculated |
 |---|---|---|
-| BMR | **1.805 kcal** | 10·80 + 6.25·180 − 5·25 + 5 |
-| TDEE | **2.482 kcal** | 1805 × 1.375 |
-| Daily target | **1.982 kcal** | 2482 − 500 |
+| BMR | **1,805 kcal** | 10·80 + 6.25·180 − 5·25 + 5 |
+| TDEE | **2,482 kcal** | 1805 × 1.375 |
+| Daily target | **1,982 kcal** | 2482 − 500 |
 | BMI | **24.7 (Normal)** | 80 / 1.80² |
 
-(The app uses the Turkish number format: `1.805` means one thousand eight hundred and five.)
-
 ### Step 2: Log your meals
-In the **Günlük** (*daily*) tab, under **"Besin ekle"** (*add food*), type part of a food name into **Ara**
-(*search*), choose the food, enter the grams and the meal, and click **"Öğüne ekle"** (*add to meal*).
+In the **Daily** tab, under **"Add food"**, type part of a food name into **Search**, choose the food,
+enter the grams and the meal, and click **"Add to meal"**.
 For example:
 
 | Food | Grams | Meal | kcal |
 |---|---|---|---|
-| Yumurta (haşlanmış) — *boiled egg* | 100 | Kahvaltı (*breakfast*) | 155 |
-| Simit | 100 | Kahvaltı | 320 |
-| Mercimek çorbası — *lentil soup* | 300 | Öğle (*lunch*) | 168 |
-| Tavuk göğsü (ızgara) — *grilled chicken breast* | 150 | Öğle | 247.5 |
+| Egg (boiled) | 100 | Breakfast | 155 |
+| Simit (sesame bread ring) | 100 | Breakfast | 320 |
+| Lentil soup | 300 | Lunch | 168 |
+| Chicken breast (grilled) | 150 | Lunch | 247.5 |
 
-**Expected result:** *Alınan* (eaten) **890 kcal**, *Kalan* (remaining) **1.091 kcal**, progress bar at
-**45 %**. Macros: about 80 g protein, 85 g carbohydrate and 25 g fat. The entries are listed under *Öğünler*
-(*meals*), grouped by meal. A 🗑️ button deletes an entry.
+**Expected result:** *Eaten* **890 kcal**, *Remaining* **1,091 kcal**, progress bar at **45% of target**.
+Macros: about 80 g protein, 85 g carbs and 25 g fat. The entries are listed under *Meals*, grouped by meal. A 🗑️ button deletes an entry.
 
-To log a past day, change the date in the **Gün** (*day*) field at the top.
+To log a past day, change the date in the **Day** field at the top.
 
 ### Step 3: Look at your history
-Open the **Geçmiş** (*history*) tab and choose 7, 14 or 30 days. You see one bar per logged day, a dashed
+Open the **History** tab and choose 7, 14 or 30 days. You see one bar per logged day, a dashed
 line at your target, your daily average and its difference from the target. You can also open the table
 view or download all records as CSV.
 
-![History view](docs/screenshots/gecmis.png)
+![History view](docs/screenshots/history.png)
 
 ### Quick demo
-Click **"Örnek haftayı yükle"** (*load sample week*) in the sidebar. Seven days of typical Turkish meals are
+Click **"Load sample week"** in the sidebar. Seven days of typical Turkish meals are
 added, and if no profile is saved yet, the example profile above is saved too. All tabs are then filled.
 
 ### Troubleshooting
@@ -181,7 +178,7 @@ added, and if no profile is saved yet, the example profile above is saved too. A
 |---|---|
 | `streamlit: command not found` | Use `python main.py`, or activate the virtual environment first. |
 | `Port 8501 is already in use` | `python main.py --server.port 8502` |
-| "Besin veritabanı okunamadı" (*food database could not be read*) | `data/foods.csv` is missing or has an invalid line; the message names the line. |
+| "Could not read the food database" | `data/foods.csv` is missing or has an invalid line; the message names the line. |
 
 ---
 
@@ -219,7 +216,7 @@ calemir/
 │   └── charts.py            # Altair chart builders
 ├── data/
 │   └── foods.csv            # Demo food database (input)
-├── tests/                   # 32 pytest tests
+├── tests/                   # 33 pytest tests
 └── docs/
     ├── AI_COLLABORATION.md  # GenAI collaboration log
     └── screenshots/

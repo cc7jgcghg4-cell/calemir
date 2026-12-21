@@ -15,12 +15,13 @@ class FoodDatabaseError(Exception):
 
 
 def normalize(text: str) -> str:
-    """Lower-case text with Turkish rules, so 'İSKENDER' matches 'iskender'.
+    """Lower-case text for searching, so 'ICE', 'ice' and Turkish 'İCE' / 'ıce' all match.
 
-    Python's str.lower() turns 'I' into 'i' (wrong for Turkish) and 'İ' into
-    'i' + a combining dot, so the two dotted/dotless capitals are mapped first.
+    Python's str.lower() turns the Turkish 'İ' into 'i' + a combining dot, which
+    would never match a plain 'i'. Both Turkish i letters (İ and ı) are therefore
+    mapped to 'i' first, so search works whether the keyboard is English or Turkish.
     """
-    return text.replace("İ", "i").replace("I", "ı").lower().strip()
+    return text.replace("İ", "i").replace("ı", "i").lower().strip()
 
 
 class FoodDatabase:
@@ -30,18 +31,18 @@ class FoodDatabase:
     @classmethod
     def from_csv(cls, path: Path) -> FoodDatabase:
         if not path.exists():
-            raise FoodDatabaseError(f"Besin dosyası bulunamadı: {path}")
+            raise FoodDatabaseError(f"Food file not found: {path}")
 
         with path.open(encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
             missing = set(REQUIRED_COLUMNS) - set(reader.fieldnames or [])
             if missing:
-                raise FoodDatabaseError(f"Eksik sütun(lar): {', '.join(sorted(missing))}")
+                raise FoodDatabaseError(f"Missing column(s): {', '.join(sorted(missing))}")
             # Row numbers start at 2 because line 1 is the header.
             foods = [_parse_row(row, line) for line, row in enumerate(reader, start=2)]
 
         if not foods:
-            raise FoodDatabaseError("Besin dosyası boş.")
+            raise FoodDatabaseError("The food file is empty.")
         return cls(foods)
 
     def __len__(self) -> int:
@@ -54,7 +55,7 @@ class FoodDatabase:
         try:
             return self._foods[name]
         except KeyError:
-            raise KeyError(f"Besin bulunamadı: {name!r}") from None
+            raise KeyError(f"Food not found: {name!r}") from None
 
     def categories(self) -> list[str]:
         return sorted({food.category for food in self._foods.values()})
@@ -72,11 +73,11 @@ class FoodDatabase:
 def _parse_row(row: dict[str, str], line: int) -> Food:
     name = (row["name"] or "").strip()
     if not name:
-        raise FoodDatabaseError(f"Satır {line}: besin adı boş.")
+        raise FoodDatabaseError(f"Line {line}: the food name is empty.")
     try:
         values = {key: float(row[key]) for key in ("calories", "protein", "carbs", "fat")}
     except (TypeError, ValueError):
-        raise FoodDatabaseError(f"Satır {line} ({name}): sayısal olmayan değer.") from None
+        raise FoodDatabaseError(f"Line {line} ({name}): value is not a number.") from None
     if any(v < 0 for v in values.values()):
-        raise FoodDatabaseError(f"Satır {line} ({name}): negatif değer olamaz.")
-    return Food(name=name, category=(row["category"] or "Diğer").strip(), per_100g=Nutrients(**values))
+        raise FoodDatabaseError(f"Line {line} ({name}): values cannot be negative.")
+    return Food(name=name, category=(row["category"] or "Other").strip(), per_100g=Nutrients(**values))

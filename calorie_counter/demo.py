@@ -10,13 +10,13 @@ from .models import MealEntry
 
 # (meal, food name, grams) options per meal; one or two are picked per meal.
 _MENU = {
-    "Kahvaltı": [("Yumurta (haşlanmış)", 100), ("Beyaz peynir", 40), ("Domates", 80),
-                 ("Salatalık", 80), ("Simit", 100), ("Yulaf ezmesi", 50), ("Menemen", 200)],
-    "Öğle": [("Mercimek çorbası", 300), ("Tavuk göğsü (ızgara)", 150), ("Bulgur pilavı", 150),
-             ("Lahmacun", 180), ("Çoban salata", 150), ("Döner (tavuk)", 200)],
-    "Akşam": [("Köfte (ızgara)", 150), ("Pirinç pilavı", 150), ("Kuru fasulye yemeği (etli)", 250),
-              ("Somon (fırın)", 150), ("Yoğurt (tam yağlı)", 150), ("Taze fasulye (zeytinyağlı)", 200)],
-    "Ara öğün": [("Elma", 150), ("Muz", 120), ("Ceviz", 30), ("Badem", 25), ("Baklava", 80)],
+    "Breakfast": [("Egg (boiled)", 100), ("White cheese (feta-style)", 40), ("Tomato", 80), ("Cucumber", 80),
+                  ("Simit (sesame bread ring)", 100), ("Oats", 50), ("Menemen (eggs with tomato and pepper)", 200)],
+    "Lunch": [("Lentil soup", 300), ("Chicken breast (grilled)", 150), ("Bulgur pilaf", 150),
+              ("Lahmacun (Turkish flatbread pizza)", 180), ("Shepherd's salad", 150), ("Chicken doner", 200)],
+    "Dinner": [("Kofte meatballs (grilled)", 150), ("Rice pilaf", 150), ("White bean stew with meat", 250),
+               ("Salmon (baked)", 150), ("Yogurt (whole milk)", 150), ("Green beans in olive oil", 200)],
+    "Snack": [("Apple", 150), ("Banana", 120), ("Walnuts", 30), ("Almonds", 25), ("Baklava", 80)],
 }
 
 

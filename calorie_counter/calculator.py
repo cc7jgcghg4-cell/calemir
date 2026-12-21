@@ -13,7 +13,7 @@ KCAL_PER_GRAM = {"protein": 4, "carbs": 4, "fat": 9}
 
 # Commonly cited lower limits for an unsupervised diet. The target is never
 # set below these, even if the goal adjustment would push it lower.
-MIN_DAILY_CALORIES = {"Erkek": 1500, "Kadın": 1200}
+MIN_DAILY_CALORIES = {"Male": 1500, "Female": 1200}
 
 
 # --- Intake totals ---------------------------------------------------------
@@ -59,7 +59,7 @@ def macro_calorie_shares(n: Nutrients) -> dict[str, float]:
 def bmr(profile: UserProfile) -> float:
     """Basal metabolic rate with the Mifflin-St Jeor equation (kcal/day)."""
     base = 10 * profile.weight_kg + 6.25 * profile.height_cm - 5 * profile.age
-    return base + 5 if profile.sex == "Erkek" else base - 161
+    return base + 5 if profile.sex == "Male" else base - 161
 
 
 def tdee(profile: UserProfile) -> float:
@@ -81,12 +81,12 @@ def bmi(profile: UserProfile) -> float:
 def bmi_category(value: float) -> str:
     """WHO adult BMI categories."""
     if value < 18.5:
-        return "Zayıf"
+        return "Underweight"
     if value < 25:
         return "Normal"
     if value < 30:
-        return "Fazla kilolu"
-    return "Obez"
+        return "Overweight"
+    return "Obese"
 
 
 # --- Progress for one day -----------------------------------------------------

@@ -7,25 +7,25 @@ from dataclasses import dataclass, field
 from datetime import date
 
 # Meal types shown in the UI and stored in the log.
-MEAL_TYPES: tuple[str, ...] = ("Kahvaltı", "Öğle", "Akşam", "Ara öğün")
+MEAL_TYPES: tuple[str, ...] = ("Breakfast", "Lunch", "Dinner", "Snack")
 
 # Physical activity multipliers applied to BMR (standard Harris-Benedict/Mifflin factors).
 ACTIVITY_LEVELS: dict[str, float] = {
-    "Hareketsiz (masa başı)": 1.2,
-    "Az hareketli (haftada 1-3 gün spor)": 1.375,
-    "Orta hareketli (haftada 3-5 gün spor)": 1.55,
-    "Çok hareketli (haftada 6-7 gün spor)": 1.725,
-    "Aşırı hareketli (ağır iş / günde 2 antrenman)": 1.9,
+    "Sedentary (desk job)": 1.2,
+    "Lightly active (sport 1-3 days/week)": 1.375,
+    "Moderately active (sport 3-5 days/week)": 1.55,
+    "Very active (sport 6-7 days/week)": 1.725,
+    "Extra active (physical job / training twice a day)": 1.9,
 }
 
 # Daily calorie adjustment for each goal (kcal). -500 kcal/day ≈ -0.5 kg/week.
 GOALS: dict[str, int] = {
-    "Kilo vermek": -500,
-    "Kiloyu korumak": 0,
-    "Kilo almak": 300,
+    "Lose weight": -500,
+    "Maintain weight": 0,
+    "Gain weight": 300,
 }
 
-SEXES: tuple[str, ...] = ("Erkek", "Kadın")
+SEXES: tuple[str, ...] = ("Male", "Female")
 
 
 @dataclass(frozen=True)
@@ -65,7 +65,7 @@ class Food:
     def nutrients_for(self, grams: float) -> Nutrients:
         """Nutrients in a portion of `grams` grams."""
         if grams <= 0:
-            raise ValueError("Porsiyon miktarı 0'dan büyük olmalı.")
+            raise ValueError("Portion size must be greater than 0.")
         return self.per_100g.scaled(grams / 100)
 
 
@@ -82,17 +82,17 @@ class UserProfile:
 
     def __post_init__(self) -> None:
         if self.sex not in SEXES:
-            raise ValueError(f"Geçersiz cinsiyet: {self.sex!r}")
+            raise ValueError(f"Invalid sex: {self.sex!r}")
         if not 15 <= self.age <= 100:
-            raise ValueError("Yaş 15 ile 100 arasında olmalı.")
+            raise ValueError("Age must be between 15 and 100.")
         if not 30 <= self.weight_kg <= 300:
-            raise ValueError("Kilo 30 ile 300 kg arasında olmalı.")
+            raise ValueError("Weight must be between 30 and 300 kg.")
         if not 100 <= self.height_cm <= 250:
-            raise ValueError("Boy 100 ile 250 cm arasında olmalı.")
+            raise ValueError("Height must be between 100 and 250 cm.")
         if self.activity not in ACTIVITY_LEVELS:
-            raise ValueError(f"Geçersiz aktivite seviyesi: {self.activity!r}")
+            raise ValueError(f"Invalid activity level: {self.activity!r}")
         if self.goal not in GOALS:
-            raise ValueError(f"Geçersiz hedef: {self.goal!r}")
+            raise ValueError(f"Invalid goal: {self.goal!r}")
 
 
 @dataclass(frozen=True)
@@ -113,7 +113,7 @@ class MealEntry:
     @classmethod
     def create(cls, day: date, meal: str, food: Food, grams: float) -> MealEntry:
         if meal not in MEAL_TYPES:
-            raise ValueError(f"Geçersiz öğün: {meal!r}")
+            raise ValueError(f"Invalid meal: {meal!r}")
         return cls(
             day=day,
             meal=meal,
