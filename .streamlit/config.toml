@@ -1,0 +1,9 @@
+# Keep the app fully offline and private: no usage statistics are sent.
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#257de0"

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import csv
+import json
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from .models import MealEntry, Nutrients
+from .models import MealEntry, Nutrients, UserProfile
 
 LOG_COLUMNS = ("entry_id", "date", "meal", "food_name", "grams", "calories", "protein", "carbs", "fat")
 
@@ -44,11 +46,39 @@ class MealLog:
     def entries_for(self, day: date) -> list[MealEntry]:
         return [e for e in self.load() if e.day == day]
 
+    def add_many(self, entries: list[MealEntry]) -> None:
+        for entry in entries:
+            self.add(entry)
+
+    def clear(self) -> None:
+        self.path.unlink(missing_ok=True)
+
     def _write_all(self, entries: list[MealEntry]) -> None:
         with self.path.open("w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=LOG_COLUMNS)
             writer.writeheader()
             writer.writerows(_entry_to_row(e) for e in entries)
+
+
+class ProfileStore:
+    """The user's profile, saved as a small JSON file."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+
+    def load(self) -> UserProfile | None:
+        """The saved profile, or None if there is none or it is unreadable."""
+        if not self.path.exists():
+            return None
+        try:
+            return UserProfile(**json.loads(self.path.read_text(encoding="utf-8")))
+        except (ValueError, TypeError):
+            # Corrupt or outdated file: ask the user to fill in the form again.
+            return None
+
+    def save(self, profile: UserProfile) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(asdict(profile), ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _entry_to_row(entry: MealEntry) -> dict[str, str]:
