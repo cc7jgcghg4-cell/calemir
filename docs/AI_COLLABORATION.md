@@ -5,7 +5,7 @@ the project: I chose the topic, made the design decisions, set the order of the 
 and asked for corrections. This file records that process step by step.
 
 **Evidence**
-- Full conversation: exported chat / screenshots in [`docs/chat/`](chat/).
+- Full conversation: [`docs/chat/chat_export.pdf`](chat/chat_export.pdf) (also as [Markdown](chat/chat_export.md)), generated from the original session transcript.
 - Session link (also recorded in every commit message): https://claude.ai/code/session_01MUyNFCbnJJxZWxTKVff7uX
 - Git history: one commit per step (`git log`), so each stage can be inspected separately.
 
