@@ -1,0 +1,110 @@
+name,category,calories,protein,carbs,fat
+Yumurta (haşlanmış),Protein,155,12.6,1.1,10.6
+Yumurta (sahanda),Protein,196,13.6,0.8,15.0
+Tavuk göğsü (ızgara),Protein,165,31.0,0.0,3.6
+Tavuk but (fırın),Protein,209,26.0,0.0,10.9
+Hindi göğsü,Protein,135,30.0,0.0,1.0
+Dana kıyma (orta yağlı),Protein,250,26.0,0.0,15.0
+Köfte (ızgara),Protein,240,18.0,6.0,16.0
+Dana biftek,Protein,271,25.0,0.0,19.0
+Kuzu pirzola,Protein,294,25.0,0.0,21.0
+Somon (fırın),Protein,208,20.0,0.0,13.0
+Ton balığı (konserve suda),Protein,116,26.0,0.0,1.0
+Hamsi (tava),Protein,230,19.0,8.0,13.0
+Levrek (ızgara),Protein,124,23.6,0.0,2.6
+Sucuk,Protein,452,20.0,2.0,40.0
+Sosis,Protein,301,12.0,2.5,27.0
+Tofu,Protein,76,8.0,1.9,4.8
+Beyaz peynir,Süt Ürünleri,264,17.0,1.5,21.0
+Kaşar peyniri,Süt Ürünleri,356,25.0,1.3,28.0
+Lor peyniri,Süt Ürünleri,98,11.0,3.4,4.3
+Yoğurt (tam yağlı),Süt Ürünleri,61,3.5,4.7,3.3
+Süzme yoğurt,Süt Ürünleri,97,9.0,3.6,5.0
+Süt (tam yağlı),Süt Ürünleri,61,3.2,4.8,3.3
+Süt (yarım yağlı),Süt Ürünleri,46,3.4,4.9,1.5
+Ayran,Süt Ürünleri,36,1.7,2.6,2.0
+Kefir,Süt Ürünleri,52,3.3,4.5,2.0
+Tereyağı,Yağlar,717,0.9,0.1,81.0
+Zeytinyağı,Yağlar,884,0.0,0.0,100.0
+Ayçiçek yağı,Yağlar,884,0.0,0.0,100.0
+Beyaz ekmek,Tahıllar,265,9.0,49.0,3.2
+Tam buğday ekmeği,Tahıllar,247,13.0,41.0,3.4
+Simit,Tahıllar,320,10.0,58.0,5.0
+Lavaş,Tahıllar,275,9.0,55.0,1.5
+Pirinç pilavı,Tahıllar,180,3.0,32.0,4.5
+Bulgur pilavı,Tahıllar,150,4.0,27.0,3.0
+Makarna (haşlanmış),Tahıllar,158,5.8,31.0,0.9
+Yulaf ezmesi,Tahıllar,389,16.9,66.3,6.9
+Mısır gevreği,Tahıllar,357,7.5,84.0,0.4
+Patates (haşlanmış),Sebzeler,87,1.9,20.0,0.1
+Patates kızartması,Sebzeler,312,3.4,41.0,15.0
+Domates,Sebzeler,18,0.9,3.9,0.2
+Salatalık,Sebzeler,15,0.7,3.6,0.1
+Biber (yeşil),Sebzeler,20,0.9,4.6,0.2
+Marul,Sebzeler,15,1.4,2.9,0.2
+Havuç,Sebzeler,41,0.9,9.6,0.2
+Soğan,Sebzeler,40,1.1,9.3,0.1
+Brokoli,Sebzeler,34,2.8,6.6,0.4
+Ispanak (pişmiş),Sebzeler,23,3.0,3.8,0.3
+Patlıcan (közlenmiş),Sebzeler,35,0.8,8.7,0.2
+Kabak,Sebzeler,17,1.2,3.1,0.3
+Mantar,Sebzeler,22,3.1,3.3,0.3
+Elma,Meyveler,52,0.3,14.0,0.2
+Muz,Meyveler,89,1.1,23.0,0.3
+Portakal,Meyveler,47,0.9,12.0,0.1
+Mandalina,Meyveler,53,0.8,13.0,0.3
+Çilek,Meyveler,32,0.7,7.7,0.3
+Üzüm,Meyveler,69,0.7,18.0,0.2
+Karpuz,Meyveler,30,0.6,7.6,0.2
+Kavun,Meyveler,34,0.8,8.2,0.2
+Armut,Meyveler,57,0.4,15.0,0.1
+Şeftali,Meyveler,39,0.9,9.5,0.3
+Kiraz,Meyveler,63,1.1,16.0,0.2
+Kayısı (kuru),Meyveler,241,3.4,63.0,0.5
+Hurma,Meyveler,282,2.5,75.0,0.4
+Avokado,Meyveler,160,2.0,8.5,14.7
+Kırmızı mercimek (pişmiş),Baklagiller,116,9.0,20.0,0.4
+Nohut (haşlanmış),Baklagiller,164,8.9,27.0,2.6
+Kuru fasulye (pişmiş),Baklagiller,127,8.7,22.8,0.5
+Barbunya (zeytinyağlı),Baklagiller,130,6.0,18.0,4.0
+Humus,Baklagiller,166,7.9,14.3,9.6
+Ceviz,Kuruyemiş,654,15.0,14.0,65.0
+Fındık,Kuruyemiş,628,15.0,17.0,61.0
+Badem,Kuruyemiş,579,21.0,22.0,50.0
+Fıstık (kavrulmuş),Kuruyemiş,585,24.0,21.0,50.0
+Ay çekirdeği,Kuruyemiş,584,21.0,20.0,51.0
+Fıstık ezmesi,Kuruyemiş,588,25.0,20.0,50.0
+Mercimek çorbası,Yemekler,56,3.5,8.5,1.2
+Ezogelin çorbası,Yemekler,60,2.8,9.5,1.4
+Kuru fasulye yemeği (etli),Yemekler,140,8.0,15.0,5.0
+İmam bayıldı,Yemekler,110,1.5,9.0,8.0
+Karnıyarık,Yemekler,150,6.0,9.0,10.0
+Taze fasulye (zeytinyağlı),Yemekler,75,1.8,7.0,4.5
+Yaprak sarma (zeytinyağlı),Yemekler,180,3.0,25.0,8.0
+Menemen,Yemekler,110,6.0,5.0,7.5
+Mantı (yoğurtlu),Yemekler,180,8.0,22.0,7.0
+Lahmacun,Yemekler,235,10.0,32.0,7.5
+Pide (kıymalı),Yemekler,260,12.0,32.0,9.0
+Döner (tavuk),Yemekler,215,20.0,5.0,13.0
+Döner (et),Yemekler,280,20.0,4.0,21.0
+İskender,Yemekler,215,13.0,12.0,13.0
+Pizza (karışık),Yemekler,266,11.0,33.0,10.0
+Hamburger,Yemekler,254,13.0,30.0,9.5
+Gözleme (peynirli),Yemekler,240,9.0,30.0,9.0
+Börek (peynirli),Yemekler,310,9.0,27.0,18.0
+Çoban salata,Yemekler,45,1.0,5.0,2.5
+Baklava,Tatlılar,428,6.0,48.0,24.0
+Sütlaç,Tatlılar,120,3.5,20.0,3.0
+Künefe,Tatlılar,350,7.0,40.0,18.0
+Lokum,Tatlılar,370,0.2,92.0,0.2
+Bitter çikolata,Tatlılar,546,4.9,61.0,31.0
+Sütlü çikolata,Tatlılar,535,7.6,59.0,30.0
+Dondurma,Tatlılar,207,3.5,24.0,11.0
+Bal,Tatlılar,304,0.3,82.0,0.0
+Reçel,Tatlılar,278,0.4,69.0,0.1
+Şeker,Tatlılar,387,0.0,100.0,0.0
+Çay (şekersiz),İçecekler,1,0.0,0.3,0.0
+Türk kahvesi (şekersiz),İçecekler,2,0.1,0.0,0.0
+Portakal suyu,İçecekler,45,0.7,10.4,0.2
+Kola,İçecekler,42,0.0,10.6,0.0
+Bira,İçecekler,43,0.5,3.6,0.0
