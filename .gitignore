@@ -6,3 +6,4 @@ venv/
 # Personal meal log is generated at runtime, not part of the source code
 data/meal_log.csv
 data/profile.json
+*.zip
