@@ -36,8 +36,8 @@ internet connection is needed after the dependencies are installed.
 
 1. **Get the code.** Clone the repository, or download it as a ZIP and extract it:
    ```bash
-   git clone <repository-url> kalori-sayaci
-   cd kalori-sayaci
+   git clone https://github.com/cc7jgcghg4-cell/calemir.git
+   cd calemir
    ```
 
 2. **Create a virtual environment** (recommended, keeps the dependencies separate):
@@ -204,7 +204,7 @@ The chart colours come from a colour-blind-safe palette. Streamlit's usage stati
 ## 7. Project structure and architecture
 
 ```
-kalori-sayaci/
+calemir/
 ├── main.py                  # Launcher: python main.py
 ├── app.py                   # Streamlit UI: layout and user input only
 ├── requirements.txt
